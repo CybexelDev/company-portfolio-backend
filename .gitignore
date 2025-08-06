@@ -1,0 +1,20 @@
+# Django
+*.pyc
+pycache/
+db.sqlite3
+/staticfiles/
+media/
+
+# Env
+.env
+*.env
+venv/
+env/
+ENV/
+
+# VSCode or IDE files
+.vscode/
+.idea/
+
+# OS
+.DS_Store
