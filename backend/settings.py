@@ -42,8 +42,31 @@ INSTALLED_APPS = [
     'core',
     'rest_framework',
     'corsheaders', 
+    # Cloudinary setup
+    'cloudinary',
+    'cloudinary_storage',
+
 ]
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
+    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),   
+}
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
+CLOUDINARY_FOLDERS = {
+    'works_image': os.getenv('CLOUDINARY_WORKS_IMAGE_FOLDER'),
+    'works_video': os.getenv('CLOUDINARY_WORKS_VIDEO_FOLDER'),
+    'team': os.getenv('CLOUDINARY_TEAM_FOLDER'),
+    'works': os.getenv('CLOUDINARY_WORKS_FOLDER'),
+    'expertise': os.getenv('CLOUDINARY_EXPERTISE_FOLDER'),
+}
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',

@@ -71,6 +71,28 @@ class TeamSerializer(serializers.ModelSerializer):
         return None
 
 class ExpertiseSerializer(serializers.ModelSerializer):
+    image_l = serializers.SerializerMethodField()
+    image_p1 = serializers.SerializerMethodField()
+    image_p2 = serializers.SerializerMethodField()
+
     class Meta:
         model = Expertise
         fields = "__all__"
+
+    def get_image_l(self, obj):
+        request = self.context.get("request")
+        if obj.image_l and hasattr(obj.image_l, "url"):
+            return request.build_absolute_uri(obj.image_l.url)
+        return None
+
+    def get_image_p1(self, obj):
+        request = self.context.get("request")
+        if obj.image_p1 and hasattr(obj.image_p1, "url"):
+            return request.build_absolute_uri(obj.image_p1.url)
+        return None
+
+    def get_image_p2(self, obj):
+        request = self.context.get("request")
+        if obj.image_p2 and hasattr(obj.image_p2, "url"):
+            return request.build_absolute_uri(obj.image_p2.url)
+        return None

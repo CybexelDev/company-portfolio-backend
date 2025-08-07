@@ -2,29 +2,11 @@ from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.views import APIView
-from rest_framework import status
+from rest_framework import status, generics
 from django.shortcuts import get_object_or_404
 from .models import Customers, Team, Works, Expertise
 from .serializers import CustomerSerializer, TeamSerializer, WorkSerializer, ExpertiseSerializer
 
-# Create your views here.
-# class WorksListView(APIView):
-#     def get(self, request):
-#         categories = request.GET.get("categories")
-#         if categories:
-#             catogory_list = categories.split(",")
-#             works =  Works.objects.filter(category__in = catogory_list)
-#         else:
-#             works = Works.objects.all()
-            
-#         serializer = WorkSerializer(works, many=True)
-#         return Response(serializer.data)
-    
-# class WorkDetailView(APIView):
-#     def get(self, request, id):
-#         work =get_object_or_404(Works, id=id)
-#         serializer = WorkSerializer(work)
-#         return Response(serializer.data, status=status.HTTP_200_OK)
 
 class WorksListView(APIView):
     def get(self, request):
@@ -62,14 +44,10 @@ class CustomersListView(ListAPIView):
     def get_serializer_class(self):
         return CustomerSerializer
     
-class ExpertiseListView(APIView):
-    def get(self, request):
-        expertises =Expertise.objects.all()
-        serializer =ExpertiseSerializer(expertises, many=True)
-        return Response(serializer.data)
-    
-class ExpertiseDetailView(APIView):
-    def get(self, request, id):
-        expertise = get_object_or_404(Expertise, id=id)
-        serializer = ExpertiseSerializer(expertise)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+class ExpertiseListView(generics.ListAPIView):
+    queryset = Expertise.objects.all()
+    serializer_class = ExpertiseSerializer
+
+class ExpertiseDetailView(generics.RetrieveAPIView):
+    queryset = Expertise.objects.all()
+    serializer_class = ExpertiseSerializer

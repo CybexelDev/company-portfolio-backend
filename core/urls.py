@@ -8,4 +8,7 @@ urlpatterns = [
     path("customers/",CustomersListView.as_view(), name="customers"),
     path("expertises/",ExpertiseListView.as_view(), name="expertises"),
     path("expertise/<int:pk>/",ExpertiseDetailView.as_view(), name="expertisedetail"),
+
+    path("expertise/", ExpertiseListView.as_view(), name="expertise-list"),
+    path("expertise/<int:pk>/", ExpertiseDetailView.as_view(), name="expertise-detail"),
 ]
