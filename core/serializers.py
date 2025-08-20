@@ -1,8 +1,6 @@
 from rest_framework import serializers
-from .models import Works,Customers,Team, Expertise
+from .models import Works,Customers,Team, Expertise, Contact
 
-from rest_framework import serializers
-from .models import Works
 
 class WorkSerializer(serializers.ModelSerializer):
     landscape_video = serializers.SerializerMethodField()
@@ -96,3 +94,8 @@ class ExpertiseSerializer(serializers.ModelSerializer):
         if obj.image_p2 and hasattr(obj.image_p2, "url"):
             return request.build_absolute_uri(obj.image_p2.url)
         return None
+    
+class ContactSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Contact
+        fields = '__all__'

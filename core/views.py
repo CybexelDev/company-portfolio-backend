@@ -1,11 +1,15 @@
 from django.shortcuts import render
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+from django.utils.timezone import now
+import json
 from rest_framework.response import Response
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.views import APIView
 from rest_framework import status, generics
 from django.shortcuts import get_object_or_404
-from .models import Customers, Team, Works, Expertise
-from .serializers import CustomerSerializer, TeamSerializer, WorkSerializer, ExpertiseSerializer
+from .models import Customers, Team, Works, Expertise, Contact
+from .serializers import CustomerSerializer, TeamSerializer, WorkSerializer, ExpertiseSerializer, ContactSerializer
 
 
 class WorksListView(APIView):
@@ -51,3 +55,11 @@ class ExpertiseListView(generics.ListAPIView):
 class ExpertiseDetailView(generics.RetrieveAPIView):
     queryset = Expertise.objects.all()
     serializer_class = ExpertiseSerializer
+
+class ContactView(APIView):
+    def post(self, request):
+        serializer = ContactSerializer(data= request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({"message": "Contact saved successfully"}, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
